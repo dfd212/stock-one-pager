@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company in one minute</title>
+<style>
+:root{--navy:#0E2841;--blue:#0070C0;--slate:#5F6B7A;--gold:#C9A227;--line:#E3E7ED;--soft:#F5F7FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--navy);background:#fff;line-height:1.5;font-size:15px}
+main{max-width:920px;margin:auto;padding:24px 16px 90px}
+h1{font-size:32px;line-height:1.2}h2{font-size:18px;margin-bottom:8px}
+.sub{color:var(--slate);font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+nav button{font:inherit;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.big{font-size:20px;margin:12px 0 20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--soft);border-radius:18px;padding:20px}
+.card ul{padding-left:18px}
+.tag{font-size:11px;font-weight:bold;color:var(--blue);display:block;margin-bottom:6px}
+.numbers{margin-top:28px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:8px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{font-size:22px;display:block}
+.bars{display:flex;gap:4px;margin-top:8px}
+.bars span{flex:1;text-align:center;font-size:10px;color:var(--slate)}
+.bars em{display:flex;align-items:flex-end;height:40px}
+.bars i{display:block;width:100%;background:var(--blue);border-radius:3px 3px 0 0}
+.bars i.neg{background:var(--gold)}
+.term{font:inherit;color:var(--blue);background:none;border:0;text-decoration:underline dashed;text-underline-offset:4px;cursor:pointer;padding:10px 0}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;text-align:right;padding:8px}
+th:first-child,td:first-child{text-align:left}
+td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+a{color:var(--blue)}.sub a{padding:12px 0}
+#tip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,92vw);background:var(--navy);color:#fff;padding:14px 18px;border-radius:12px}
+#tip[hidden]{display:none}
+h3{font-size:14px;margin:4px 0 8px}
+.block{margin-top:28px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:9px;font-size:13px}
+.row i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--blue)}
+.group td{text-align:left;font-weight:bold;background:var(--soft)}
+@media (max-width:640px){.split{grid-template-columns:1fr}td,th{padding-left:5px;padding-right:5px;font-size:13px}.cards{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body onclick="">
+<main>
+<nav id="nav" aria-label="Choose a company"></nav>
+<div id="page"></div>
+<p class="sub" style="margin-top:28px">For learning only. Not investment advice.</p>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="data.js"></script>
+<script>
+// Texts written by AI at build time; facts compared with the 10-K filings on 2026-12-23.
+const TEXT={
+AAPL:{
+ more:["The iPhone alone brought in a bit more than half of all sales and grew 21% in the latest year.","Services are about a quarter of sales but far more profitable: Apple keeps about 76 cents of each dollar before running costs, against 39 cents on devices.","Most manufacturing is done by partners, mainly in China, India, Japan, South Korea, Taiwan and Vietnam.","About 167,000 full-time equivalent employees as of September 2026."],
+ splitTitle:"By product",
+ split:[["iPhone",254098],["Services",123301],["Mac",37929],["Wearables, Home and Accessories",35577],["iPad",27929]],
+ placeTitle:"By region",
+ places:[["Americas",198083],["Europe",127604],["Greater China",82378],["Rest of Asia Pacific",39861],["Japan",30908]],
+ line:"Sells devices, then earns again from the services on them.",
+ does:"Designs the iPhone, Mac, iPad, Watch and AirPods, plus the software they run on.",
+ earns:"Mostly by selling devices, with the iPhone by far the biggest. Services such as the App Store, iCloud and subscriptions are a large and very profitable second source.",
+ risks:["Much of the money depends on one product, the iPhone","Production relies heavily on a few countries in Asia","Courts and regulators are challenging App Store rules"],
+ summary:"A very profitable company whose customers tend to stay. The open question is how much it can keep growing when so much rests on the iPhone."},
+MSFT:{
+ more:["The cloud and server business is the largest line. Azure, its cloud platform, grew 41% in the latest year.","Microsoft 365 for companies (Office, Teams and more) is the second pillar and is paid mostly as a subscription.","Spending on buildings and equipment rose from $65bn to $116bn in one year, much of it for AI data centres.","About 223,000 full-time employees as of June 2026."],
+ splitTitle:"By product",
+ split:[["Server products and cloud",129425],["Microsoft 365 for companies",101997],["Xbox",21790],["LinkedIn",19817],["Windows and devices",17084],["Search advertising",15176],["Microsoft 365 for consumers",9175],["Dynamics business software",9006],["Support, consulting and other",8369]],
+ placeTitle:"By country",
+ places:[["United States",170794],["Other countries",161045]],
+ line:"Rents out software and computing power that businesses rely on every day.",
+ does:"Makes Windows and Office, runs the Azure cloud, and owns Xbox and LinkedIn.",
+ earns:"Mainly through subscriptions and cloud fees that companies keep paying, plus Windows licences, gaming and advertising.",
+ risks:["Very large spending on AI data centres may not pay off","Strong rivals in cloud computing and AI","Cyber attacks and regulators can hit its core business"],
+ summary:"A broad business with repeating income. The open question is whether the heavy AI spending earns enough in return."}};
+const money=v=>(v<0?"-":"")+"$"+(Math.abs(v)/1e9).toFixed(0)+"bn";
+const METRICS=[
+ {key:"revenue",name:"Revenue",fmt:money,help:"All money from sales, before any costs."},
+ {key:"margin",name:"Operating margin",fmt:v=>(v*100).toFixed(0)+"%",help:"Of every $100 in sales, what is left after running the business, before interest and tax."},
+ {key:"fcf",name:"Free cash flow",fmt:money,help:"Cash from the business minus what it spends on buildings and equipment."},
+ {key:"netDebt",name:"Net cash",flip:true,fmt:money,help:"Cash and investments minus debt. A minus sign means it owes more than it holds."},
+ {key:"eps",name:"Earnings per share",fmt:v=>"$"+v.toFixed(2),help:"Yearly profit divided by the number of shares."}];
+const vals=(d,m)=>d.series[m.key].map(v=>v===null?null:m.flip?-v:v);
+const show=(m,v)=>v===null?"no data":m.fmt(v);
+const term=m=>`<button class="term" data-help="${m.key}">${m.name}</button>`;
+const year=end=>"FY"+end.slice(2,4);
+function chart(d,m){
+ const v=vals(d,m),max=Math.max(...v.map(x=>Math.abs(x||0)))||1;
+ return `<div class="bars">${v.map((x,i)=>`<span title="${show(m,x)}"><em><i class="${x<0?"neg":""}" style="height:${x===null?0:Math.abs(x)/max*100}%"></i></em>${year(d.years[i])}</span>`).join("")}</div>`;
+}
+const bars=(title,list)=>{const total=list.reduce((a,r)=>a+r[1],0),max=Math.max(...list.map(r=>r[1]));
+ return `<div><h3>${title}</h3>${list.map(([n,v])=>`<div class="row"><span>${n}</span><span><b>${(v/total*100).toFixed(0)}%</b> $${(v/1000).toFixed(0)}bn</span><i style="width:${v/max*100}%"></i></div>`).join("")}</div>`};
+const source=d=>`<p class="sub">${d.name}: <a href="${d.url}" target="_blank" rel="noopener">annual report (10-K)</a>, filed ${d.filed}. Fiscal year ended ${d.years.at(-1)}.</p>`;
+function company(t){
+ const d=DATA[t],x=TEXT[t];
+ return `<h1>${d.name}</h1><p class="sub">${d.ticker}</p><p class="big">${x.line}</p>
+ <div class="cards">
+  <section class="card"><h2>What do they do?</h2><p>${x.does}</p></section>
+  <section class="card"><h2>How do they earn?</h2><p>${x.earns}</p></section>
+  <section class="card"><h2>What could go wrong?</h2><ul>${x.risks.map(r=>`<li>${r}</li>`).join("")}</ul></section>
+  <section class="card"><span class="tag">AI SUMMARY</span><p>${x.summary}</p><p class="sub" style="margin-top:8px">Written by AI. A judgement, not a fact.</p></section>
+ </div>
+ <section class="block"><h2>The business in more detail</h2><ul style="padding-left:18px">${x.more.map(m=>`<li>${m}</li>`).join("")}</ul></section>
+ <section class="block"><h2>Where the money comes from</h2><div class="split">${bars(x.splitTitle,x.split)}${bars(x.placeTitle,x.places)}</div><p class="sub">Latest fiscal year, from the 10-K. Shares may not add to 100% because of rounding.</p></section>
+ <section class="numbers"><h2>The numbers</h2><div class="kpis">${METRICS.map(m=>`<div class="kpi">${term(m)}<b>${show(m,vals(d,m).at(-1))}</b>${chart(d,m)}</div>`).join("")}</div>${source(d)}</section>`;
+}
+const pct=v=>(v*100).toFixed(0)+"%";
+const last=(d,k)=>d.series[k].at(-1);
+const growth=(d,k)=>{const a=d.series[k],f=a[0],l=a.at(-1);return f>0&&l>0?Math.pow(l/f,1/(a.length-1))-1:null};
+const cell=(v,f)=>v===null||v===undefined?"no data":f(v);
+const ratio=(a,b)=>a===null||b===null?null:a/b;
+const GROUPS=[
+ ["Size and growth",[["Revenue",d=>last(d,"revenue"),money],["Revenue growth, last year",d=>d.series.revenue.at(-1)/d.series.revenue.at(-2)-1,pct],["Revenue growth per year, 4 years",d=>growth(d,"revenue"),pct],["Profit (net income)",d=>last(d,"netIncome"),money],["Profit growth per year, 4 years",d=>growth(d,"netIncome"),pct]]],
+ ["Profitability",[["Gross margin",d=>last(d,"grossMargin"),pct],["Operating margin",d=>last(d,"margin"),pct],["Net margin",d=>last(d,"netMargin"),pct]]],
+ ["Cash and spending",[["Free cash flow",d=>last(d,"fcf"),money],["Net cash",d=>{const v=last(d,"netDebt");return v===null?null:-v},money],["Research and development",d=>last(d,"research"),money],["Research as share of revenue",d=>ratio(last(d,"research"),last(d,"revenue")),pct],["Buildings and equipment",d=>last(d,"capex"),money]]],
+ ["Given back to shareholders",[["Share buybacks",d=>last(d,"buybacks"),money],["Dividends",d=>last(d,"dividends"),money]]]];
+const HELP={"Revenue growth, last year":"How much sales rose compared with the year before.","Revenue growth per year, 4 years":"The average yearly rise in sales over four years.","Profit (net income)":"What is left after all costs and taxes.","Profit growth per year, 4 years":"The average yearly rise in profit over four years.","Gross margin":"Of every $100 in sales, what is left after the direct cost of the product or service.","Net margin":"Of every $100 in sales, what ends up as profit.","Research and development":"Money spent on creating and improving products.","Research as share of revenue":"How much of each sales dollar goes into research.","Buildings and equipment":"Money spent on things that last, such as data centres and machines.","Share buybacks":"The company buys its own shares, so each remaining share owns a bigger slice.","Dividends":"Cash paid out to shareholders."};
+METRICS.forEach(m=>HELP[m.name]=m.help);
+const TAKE=["Apple sells more, but Microsoft keeps more of each dollar as profit.","Microsoft grew faster in the latest year, driven by its cloud.","Apple turns far more into free cash flow and spends much less on buildings and equipment.","Apple relies on devices people buy again. Microsoft relies more on subscriptions and cloud fees."];
+function compare(){
+ const list=Object.values(DATA);
+ const head=`<tr><th>Number</th>${list.map(d=>`<th>${d.name}</th>`).join("")}</tr>`;
+ const rows=GROUPS.map(([g,items])=>`<tr class="group"><td colspan="3">${g}</td></tr>`+items.map(([n,get,f])=>`<tr><td><button class="term" data-help="${n}">${n}</button></td>${list.map(d=>`<td>${cell(get(d),f)}</td>`).join("")}</tr>`).join("")).join("");
+ const trend=m=>`<div class="block"><h3>${m.name}, 5 years</h3><div class="split">${list.map(d=>`<div class="kpi">${d.name}<b>${show(m,vals(d,m).at(-1))}</b>${chart(d,m)}</div>`).join("")}</div></div>`;
+ return `<h1>${list.map(d=>d.name).join(" vs ")}</h1><p class="big">Latest fiscal year of each. The years end on different dates.</p>
+ <section class="card"><h2>In short</h2><ul>${TAKE.map(t=>`<li>${t}</li>`).join("")}</ul></section>
+ <section class="block"><table>${head}${rows}</table></section>
+ ${METRICS.slice(0,3).map(trend).join("")}<p class="sub">Each chart is scaled to its own company: compare the shape, and use the numbers for size.</p>
+ <section class="block">${list.map(source).join("")}</section>`;
+}
+let current="AAPL";
+const tip=document.getElementById("tip");
+function render(){
+ const tabs=[...Object.values(DATA).map(d=>[d.ticker,d.name]),["compare","Compare"]];
+ document.getElementById("nav").innerHTML=tabs.map(([id,n])=>`<button data-tab="${id}" aria-pressed="${id===current}">${n}</button>`).join("");
+ document.getElementById("page").innerHTML=current==="compare"?compare():company(current);
+}
+document.addEventListener("click",e=>{
+ const {tab,help}=e.target.dataset;
+ if(tab){current=tab;render()}
+ const found=METRICS.find(m=>m.key===help);
+ const m=found||(HELP[help]&&{name:help,help:HELP[help]});
+ tip.hidden=!m;
+ if(m)tip.textContent=m.name+": "+m.help;
+});
+render();
+</script>
+</body>
+</html>
